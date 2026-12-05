@@ -753,4 +753,14 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
       font-size: 12.5px;
     }
   }
+
+  /* Reduce Transparency: a solid bar in the page color, without the frost
+     or the clear stretch at the top of the page */
+  @media (prefers-reduced-transparency: reduce) {
+    .site-header {
+      background: var(--bg);
+      backdrop-filter: none;
+      animation: none;
+    }
+  }
 </style>

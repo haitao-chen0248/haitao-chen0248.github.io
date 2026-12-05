@@ -159,4 +159,13 @@ const fallback =
       transform: translate(-50%, -50%) scale(1.1);
     }
   }
+
+  /* Reduce Transparency: a solid button */
+  @media (prefers-reduced-transparency: reduce) {
+    .play,
+    .poster:hover .play {
+      background: rgb(40 40 42);
+      backdrop-filter: none;
+    }
+  }
 </style>

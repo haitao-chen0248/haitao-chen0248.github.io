@@ -481,9 +481,17 @@ function initials(org: string): string {
   }
 
   .status a {
+    position: relative;
     margin-left: 4px;
     color: var(--text-2);
     white-space: nowrap;
+  }
+
+  /* A 44px tall tap area around the link */
+  .status a::after {
+    content: '';
+    position: absolute;
+    inset: -13px -8px;
   }
 
   /* Research interests: labeled, tinted tags */
@@ -1165,17 +1173,18 @@ function initials(org: string): string {
     color: var(--text-3);
   }
 
+  /* The gap leaves room for a 28px tap area on each line */
   .venue-body ul {
     display: grid;
-    gap: 6px;
+    gap: 10px;
     margin-top: 8px;
     font-size: 14px;
     line-height: 1.4;
     color: var(--text-2);
   }
 
-  /* Each journal links to its home page; the tap area reaches halfway
-     into the gaps between them, at least 24px tall */
+  /* Each journal links to its home page; the tap area is at least 28px
+     tall (Apple's minimum), reaching halfway into the gaps between them */
   .venue-body a {
     position: relative;
     display: inline-block;
@@ -1184,7 +1193,7 @@ function initials(org: string): string {
   .venue-body a::after {
     content: '';
     position: absolute;
-    inset: -3px -4px;
+    inset: -5px -4px;
   }
 
   /* Two cards across on tablets and phones */

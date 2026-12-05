@@ -152,6 +152,35 @@
   --light-only: block;
 }
 
+/* Increase Contrast: secondary text, lines, and edges a step stronger in
+   each theme. Nothing changes unless the visitor turns the setting on. */
+@media (prefers-contrast: more) {
+  :root {
+    --text-2: #d1d1d6;
+    --text-3: #aeaeb2;
+    --line: rgb(255 255 255 / 0.22);
+    --line-strong: rgb(255 255 255 / 0.4);
+    --accent: #a6d4ff;
+    --accent-line: rgb(166 212 255 / 0.6);
+    --card-edge: rgb(255 255 255 / 0.2);
+    --glass-edge: rgb(255 255 255 / 0.3);
+  }
+
+  :root[data-theme='light'] {
+    --text-2: #3a3a3c;
+    --text-3: #48484a;
+    --line: rgb(0 0 0 / 0.22);
+    --line-strong: rgb(0 0 0 / 0.4);
+    --accent: #0b4fc0;
+    --accent-line: rgb(11 79 192 / 0.6);
+    --card-edge: rgb(0 0 0 / 0.25);
+    --figure-edge: rgb(0 0 0 / 0.25);
+    --logo-plate-edge: rgb(0 0 0 / 0.25);
+    --glass-edge: rgb(0 0 0 / 0.2);
+    --tag-border: rgb(0 0 0 / 0.35);
+  }
+}
+
 /* Stand-ins for the moment before Geist arrives: local Arial (or its metric
    twins on Linux) scaled to Geist's letter widths at each weight. Text drawn
    in a stand-in takes the same space, so nothing moves when the real font
@@ -398,6 +427,7 @@ a.title-link:active {
 
 /* Quiet navigation link, e.g. "All publications →" */
 .more-link {
+  position: relative;
   display: inline-flex;
   gap: 6px;
   font-size: 14px;
@@ -414,6 +444,13 @@ a.title-link:active {
   .more-link:hover {
     color: var(--text);
   }
+}
+
+/* A 44px tall tap area around the short line of text */
+.more-link::after {
+  content: '';
+  position: absolute;
+  inset: -11px -6px;
 }
 
 .more-link .arrow {
@@ -458,12 +495,13 @@ a.title-link:active {
   }
 }
 
-/* A taller tap area than the chip itself (about 42px on phones), reaching
-   into half the gap on either side */
+/* A taller tap area than the chip itself (44px on phones), reaching
+   into half the gap on either side. The offsets count from inside the
+   1px border. */
 .chip::after {
   content: '';
   position: absolute;
-  inset: -8px -4px;
+  inset: -10px -4px;
 }
 
 .chip:active {

@@ -1,9 +1,10 @@
 ---
 // Photo slideshow. One photo shows as a plain image; several cross-fade
 // automatically with dots to jump between them, and on touch screens a
-// sideways swipe moves to the next or previous photo. Autoplay pauses on
-// hover, keyboard focus or touch, while the slideshow is off screen or the
-// tab is hidden, and is off entirely for visitors who prefer reduced motion.
+// sideways swipe moves to the next or previous photo. Autoplay shows each
+// photo once and stops on the first again. It pauses on hover, keyboard
+// focus or touch, while the slideshow is off screen or the tab is hidden,
+// and is off entirely for visitors who prefer reduced motion.
 // On touch screens, the first slideshow to come into view nudges its photo
 // 20px aside once, to show that it can be swiped.
 import type { ImageMetadata } from 'astro';
@@ -85,6 +86,7 @@ const multiple = images.length > 1;
     let onScreen = false;
     let held = false; // hovered or focused
     let touched = false; // a finger is on the photo
+    let played = false; // autoplay has gone round once
 
     function go(next: number) {
       slides[index].classList.remove('active');
@@ -105,8 +107,14 @@ const multiple = images.length > 1;
 
     function start() {
       stop();
-      if (reduceMotion || held || touched || !onScreen || document.hidden) return;
-      timer = window.setInterval(() => go(index + 1), delay);
+      if (played || reduceMotion || held || touched || !onScreen || document.hidden) return;
+      timer = window.setInterval(() => {
+        go(index + 1);
+        if (index === 0) {
+          played = true;
+          stop();
+        }
+      }, delay);
     }
 
     // Swipe: the photo follows the finger, with the next (or previous) one
@@ -334,9 +342,10 @@ const multiple = images.length > 1;
   }
 
   /* Small dots on a glass capsule over the bottom of the photo. Each dot is
-     a 24px button (the smallest comfortable touch target), with the visible
-     dot drawn in its middle; the buttons reach past the capsule's top and
-     bottom, so the capsule keeps its slim look. */
+     a button 28px wide and 44px tall (Apple's minimum width and recommended
+     height for touch targets), with the visible dot drawn in its middle; the
+     buttons reach past the capsule's top and bottom, so the capsule keeps
+     its slim look. */
   .dots {
     position: absolute;
     left: 50%;
@@ -355,16 +364,16 @@ const multiple = images.length > 1;
 
   .dot {
     position: relative;
-    width: 24px;
-    height: 24px;
-    margin-block: -9px;
+    width: 28px;
+    height: 44px;
+    margin-block: -19px;
     transition: width 0.6s var(--spring);
   }
 
   .dot::before {
     content: '';
     position: absolute;
-    inset: 9px;
+    inset: 19px 11px;
     border-radius: 999px;
     background: rgb(255 255 255 / 0.5);
     transition: background-color 0.3s;
@@ -378,7 +387,7 @@ const multiple = images.length > 1;
 
   /* The current photo's dot stretches into a 16px pill */
   .dot.active {
-    width: 34px;
+    width: 38px;
   }
 
   .dot.active::before {
@@ -393,5 +402,13 @@ const multiple = images.length > 1;
   .dot:focus-visible::before {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
+  }
+
+  /* Reduce Transparency: a solid capsule */
+  @media (prefers-reduced-transparency: reduce) {
+    .dots {
+      background: rgb(28 28 30);
+      backdrop-filter: none;
+    }
   }
 </style>
